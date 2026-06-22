@@ -1,0 +1,37 @@
+JETSON MAIN BOARD (CCTV DETECT)
+
+STEP 1: เข้าโฟลเดอร์
+cd jetson_main
+
+STEP 2: สร้าง virtual env
+python3 -m venv venv
+
+STEP 3: เปิด env
+source venv/bin/activate
+
+STEP 4: ติดตั้ง package
+pip install -r requirements.txt
+
+STEP 5: รัน MQTT Broker (ถ้าใช้เครื่องนี้เป็น broker)
+sudo systemctl start mosquitto
+
+STEP 6: รัน detect
+bash run.sh
+
+----------------------------------
+
+ระบบนี้ทำอะไร:
+- เปิดกล้อง CCTV
+- detect fire/smoke
+- ส่งข้อมูลไป Web
+- ส่งค่า x,y ผ่าน MQTT
+
+----------------------------------
+
+ถ้ามีปัญหา:
+
+กล้องไม่ติด:
+- เช็ค CAMERA_INDEX
+
+MQTT ไม่ไป:
+- เช็ค IP broker

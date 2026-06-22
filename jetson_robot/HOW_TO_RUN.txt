@@ -1,0 +1,33 @@
+JETSON ROBOT BOARD
+
+STEP 1: เข้าโฟลเดอร์
+cd jetson_robot
+
+STEP 2: สร้าง virtual env
+python3 -m venv venv
+
+STEP 3: เปิด env
+source venv/bin/activate
+
+STEP 4: ติดตั้ง package
+pip install -r requirements.txt
+
+STEP 5: แก้ MQTT_BROKER ให้เป็น IP ของ Jetson Main
+
+STEP 6: รัน listener
+bash run.sh
+
+----------------------------------
+
+ระบบนี้ทำอะไร:
+- รับ MQTT จาก Jetson Main
+- รับค่า x,y
+- ถ่ายภาพ
+- detect ซ้ำ
+- ส่งผลกลับ Web
+
+----------------------------------
+
+TEST MQTT:
+
+mosquitto_pub -h <IP_MAIN> -t fire/alert -m '{"case_id":1,"x":0.3,"y":0.5,"timestamp":"test"}'
